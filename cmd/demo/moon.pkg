@@ -1,0 +1,5 @@
+import {
+  "narcir/seedpair",
+}
+
+pkgtype(kind: "executable")

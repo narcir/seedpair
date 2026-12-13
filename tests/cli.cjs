@@ -1,0 +1,20 @@
+const assert = require('node:assert/strict')
+const { spawnSync } = require('node:child_process')
+const { join } = require('node:path')
+const invoke = (file, ...options) => spawnSync(process.execPath, [
+  'bin/seedpair.cjs', 'examples/baseline.csv', 'examples/' + file + '.csv', ...options
+], { cwd: join(__dirname, '..'), encoding: 'utf8' })
+
+const full = invoke('candidate','--keys','dataset,seed','--lower')
+assert.equal(full.status, 0)
+assert.match(full.stdout, /Mean gain: -1 /)
+const invalid = invoke('candidate')
+assert.equal(invalid.status, 1)
+assert.match(invalid.stderr, /duplicate key/)
+const strict = invoke('incomplete','--keys','dataset,seed','--json')
+assert.equal(strict.status, 2)
+assert.equal(JSON.parse(strict.stdout).summary, null)
+const partial = invoke('incomplete','--keys','dataset,seed','--intersection','--json')
+assert.equal(partial.status, 0)
+assert.equal(JSON.parse(partial.stdout).pairs.length, 5)
+console.log('CLI behavior OK')
