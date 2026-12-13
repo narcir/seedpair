@@ -17,6 +17,8 @@ pub(all) struct Report {
   baseline_only : Array[Array[String]]
   candidate_only : Array[Array[String]]
   summary : Summary?
+  groups : Array[Group]
+  macro_mean : Double?
 }
 
 ///|
@@ -72,5 +74,10 @@ pub fn compare(
   } else {
     None
   }
-  Ok({ pairs, baseline_only, candidate_only, summary, })
+  let (groups, macro_mean) = if summary is Some(_) && keys.length() > 1 {
+    group_means(pairs)
+  } else {
+    ([], None)
+  }
+  Ok({ pairs, baseline_only, candidate_only, summary, groups, macro_mean, })
 }

@@ -1,0 +1,64 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "narcir/seedpair"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitlang/core/json",
+}
+
+// Values
+pub fn compare(String, String, keys~ : Array[String], metric~ : String, lower? : Bool, intersection? : Bool) -> Result[Report, String]
+
+pub fn parse_csv(String) -> Result[Array[Array[String]], String]
+
+pub fn read_runs(String, keys~ : Array[String], metric~ : String) -> Result[Array[Run], String]
+
+pub fn summarize(Array[Double]) -> Summary?
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug, @json.ToJson)
+pub(all) struct Group {
+  name : String
+  count : Int32
+  mean : Double
+}
+
+#derive(Eq, @debug.Debug, @json.ToJson)
+pub(all) struct Pair {
+  key : Array[String]
+  baseline : Double
+  candidate : Double
+  delta : Double
+}
+
+#derive(Eq, @debug.Debug, @json.ToJson)
+pub(all) struct Report {
+  pairs : Array[Pair]
+  baseline_only : Array[Array[String]]
+  candidate_only : Array[Array[String]]
+  summary : Summary?
+  groups : Array[Group]
+  macro_mean : Double?
+}
+
+#derive(Eq, @debug.Debug, @json.ToJson)
+pub(all) struct Run {
+  key : Array[String]
+  value : Double
+}
+
+#derive(Eq, @debug.Debug, @json.ToJson)
+pub(all) struct Summary {
+  mean : Double
+  median : Double
+  wins : Int32
+  ties : Int32
+  losses : Int32
+  sign_p : Double?
+}
+
+// Type aliases
+
+// Traits
