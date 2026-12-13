@@ -46,6 +46,7 @@ jobs:
         run: |
           moon test
           moon test --target js
+          moon run cmd/demo
           node tests/bridge.cjs
           node tests/cli.cjs
           node scripts/build-web.cjs
